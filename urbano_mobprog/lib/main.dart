@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'screens/Home_Screen.dart';
-import 'screens/NewsFeed_Screen.dart';
+import 'screens/home_screen.dart';
+import 'screens/newsfeed_screen.dart';
 void main() => runApp(const UrbanoFacebook());
 
 class UrbanoFacebook extends StatelessWidget {
@@ -19,8 +19,8 @@ class UrbanoFacebook extends StatelessWidget {
         title: 'Facebook Replication',
         initialRoute: '/home',
         routes: {
-          '/newsfeed': (context) => const NewsFeed_Screen(),
-          '/home': (context) => const Home_Screen(),
+          '/newsfeed': (context) => const NewsFeedScreen(),    
+          '/home': (context) => const home_screen(),
           },
         );
       },
