@@ -20,7 +20,7 @@ class UrbanoFacebook extends StatelessWidget {
         initialRoute: '/home',
         routes: {
           '/newsfeed': (context) => const NewsFeedScreen(),    
-          '/home': (context) => const home_screen(),
+          '/home': (context) => const HomeScreen(),
           },
         );
       },

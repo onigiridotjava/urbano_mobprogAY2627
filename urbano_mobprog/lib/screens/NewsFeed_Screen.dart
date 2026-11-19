@@ -9,17 +9,17 @@ class NewsFeedScreen extends StatelessWidget {
     return ListView(
       children: const [
         NewsFeedCard(
-          userName: 'Cyrus Robles',
+          userName: 'Katelyn Urbano',
           postContent: 'Kamusta',
           numOfLikes: 100,
-          date: 'October 11',
+          date: 'Novemeber 20',
         ),
         NewsFeedCard(
-          userName: 'Roben Juanatas',
-          postContent: 'Kicking off the holiday season with ICpEP-NCR!',
+          userName: 'Lalisa Manoban',
+          postContent: '"Leave with me" Out now on all platforms!',
           numOfLikes: 200,
           hasImage: true,
-          date: 'December 2',
+          date: 'November 18',
         ),
       ],
     );
