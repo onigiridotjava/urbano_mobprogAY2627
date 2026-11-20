@@ -9,12 +9,15 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final int numOfLikes;
   final bool hasImage;
+  final String avatarPath;
+
   const NewsFeedCard({
     super.key,
     required this.userName,
     required this.postContent,
     this.numOfLikes = 0,
     this.hasImage = false,
+    this.avatarPath = 'assets/images/my_pfp.png',
     required this.date,
   });
 
@@ -27,13 +30,15 @@ class NewsFeedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Header
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Icon(Icons.person),
-                SizedBox(
-                  width: ScreenUtil().setWidth(10),
+                CircleAvatar(
+                  radius: ScreenUtil().setSp(18),
+                  backgroundImage: AssetImage(avatarPath),
                 ),
+                SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -52,9 +57,7 @@ class NewsFeedCard extends StatelessWidget {
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
                         ),
-                        SizedBox(
-                          width: ScreenUtil().setWidth(3),
-                        ),
+                        SizedBox(width: ScreenUtil().setWidth(3)),
                         Icon(
                           Icons.public,
                           color: Colors.grey,
@@ -64,24 +67,47 @@ class NewsFeedCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                Spacer(),
-                Icon(Icons.more_horiz),
+                const Spacer(),
+                const Icon(Icons.more_horiz),
               ],
             ),
 
             SizedBox(height: ScreenUtil().setHeight(5)),
-            // Post Content
+
+            // Post content
             CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage == true
-                ? const Placeholder()
-                : SizedBox(
-                    height: ScreenUtil().setHeight(1),
-                  ),
+
+            // Post image
+            hasImage
+                ? ClipRRect(
+                    borderRadius:
+                        BorderRadius.circular(ScreenUtil().setSp(8)),
+                    child: Image.asset(
+                      'assets/images/lisa_song.jpg',
+                      width: double.infinity,
+                      height: ScreenUtil().setHeight(200),
+                      fit: BoxFit.cover,
+                      cacheWidth: 800,
+                      semanticLabel: 'Post image',
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          width: double.infinity,
+                          height: ScreenUtil().setHeight(200),
+                          color: Colors.grey[300],
+                          child: const Icon(Icons.broken_image,
+                              color: Colors.grey),
+                        );
+                      },
+                    ),
+                  )
+                : SizedBox(height: ScreenUtil().setHeight(1)),
+
+            // Like / Comment / Share buttons (original)
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -126,12 +152,14 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
 
+            // Comment box
             Row(
               children: [
-                Icon(Icons.person),
-                SizedBox(
-                  width: ScreenUtil().setWidth(10),
+                CircleAvatar(
+                  radius: ScreenUtil().setSp(14),
+                  backgroundImage: const AssetImage('assets/images/my_pfp.png'),
                 ),
+                SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
                   padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),
                   alignment: Alignment.centerLeft,
@@ -140,23 +168,24 @@ class NewsFeedCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.grey[200],
                     borderRadius: BorderRadius.all(
-                        Radius.circular(ScreenUtil().setSp(10))),
+                      Radius.circular(ScreenUtil().setSp(10)),
+                    ),
                   ),
                   child: CustomText(
-                      text: 'Write a comment...',
-                      fontSize: ScreenUtil().setSp(11),
-                      color: Colors.grey),
+                    text: 'Write a comment...',
+                    fontSize: ScreenUtil().setSp(11),
+                    color: Colors.grey,
+                  ),
                 ),
               ],
             ),
-            SizedBox(
-              height: ScreenUtil().setHeight(10),
-            ),
+            SizedBox(height: ScreenUtil().setHeight(10)),
             CustomText(
-                text: 'View comments',
-                fontSize: ScreenUtil().setSp(12),
-                fontWeight: FontWeight.bold,
-                color: Colors.black),
+              text: 'View comments',
+              fontSize: ScreenUtil().setSp(12),
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
           ],
         ),
       ),

@@ -12,14 +12,14 @@ class NewsFeedScreen extends StatelessWidget {
           userName: 'Katelyn Urbano',
           postContent: 'Kamusta',
           numOfLikes: 100,
-          date: 'Novemeber 20',
+          date: 'November 20',
         ),
         NewsFeedCard(
           userName: 'Lalisa Manoban',
           postContent: '"Leave with me" Out now on all platforms!',
-          numOfLikes: 200,
-          hasImage: true,
           date: 'November 18',
+          hasImage: true,
+          avatarPath: 'assets/images/lisa_pfp.png',   // her picture
         ),
       ],
     );
