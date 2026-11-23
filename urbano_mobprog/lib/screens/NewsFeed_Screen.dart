@@ -8,6 +8,12 @@ class NewsFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
+        Padding(
+          padding: EdgeInsets.all(10),
+          child: Center(
+            child: Text('Hello World!, Urbano, Katelyn Laurin!'),
+          ),
+        ),
         NewsFeedCard(
           userName: 'Katelyn Urbano',
           postContent: 'Kamusta',
