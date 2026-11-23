@@ -3,6 +3,7 @@
 # 2024-1003245
 # INF241
 
+Laboratory 0: Discussion
 Laboratory 1: Discuss how you integrate the Image to the newsfeed_card.dart and make it 
 dynamic whether it has image or not. 
  
