@@ -10,14 +10,16 @@ class NewsFeedCard extends StatelessWidget {
   final int numOfLikes;
   final bool hasImage;
   final String avatarPath;
+  final String postImagePath;
 
-  const NewsFeedCard({
+    const NewsFeedCard({
     super.key,
     required this.userName,
     required this.postContent,
-    this.numOfLikes = 0,
+    this.numOfLikes = 20,
     this.hasImage = false,
-    this.avatarPath = 'assets/images/my_pfp.png',
+    this.avatarPath = 'assets/avatars/my_pfp.png',
+    this.postImagePath = 'assets/images/lisa_song.jpg',
     required this.date,
   });
 
@@ -87,8 +89,7 @@ class NewsFeedCard extends StatelessWidget {
                 ? ClipRRect(
                     borderRadius:
                         BorderRadius.circular(ScreenUtil().setSp(8)),
-                    child: Image.asset(
-                      'assets/images/lisa_song.jpg',
+                      child: Image.asset(postImagePath,
                       width: double.infinity,
                       height: ScreenUtil().setHeight(200),
                       fit: BoxFit.cover,
@@ -157,7 +158,7 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: ScreenUtil().setSp(14),
-                  backgroundImage: const AssetImage('assets/images/my_pfp.png'),
+                  backgroundImage: const AssetImage('assets/avatars/my_pfp.png'),
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
