@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -11,8 +11,10 @@ class NewsFeedCard extends StatelessWidget {
   final bool hasImage;
   final String avatarPath;
   final String postImagePath;
+  final String? profileImageUrl;
+  final String? imageUrl;
 
-    const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -20,11 +22,73 @@ class NewsFeedCard extends StatelessWidget {
     this.hasImage = false,
     this.avatarPath = 'assets/avatars/my_pfp.png',
     this.postImagePath = 'assets/images/lisa_song.jpg',
+    this.profileImageUrl,
+    this.imageUrl,
     required this.date,
   });
 
+  ImageProvider? _getAvatarImage() {
+    final String effectiveAvatar =
+        (profileImageUrl != null && profileImageUrl!.isNotEmpty)
+            ? profileImageUrl!
+            : avatarPath;
+
+    if (effectiveAvatar.isEmpty) {
+      return null;
+    }
+    if (effectiveAvatar.startsWith('http')) {
+      return NetworkImage(effectiveAvatar);
+    }
+    return AssetImage(effectiveAvatar);
+  }
+
+  Widget _buildPostImage() {
+    final String? effectivePostImage =
+        (imageUrl != null && imageUrl!.isNotEmpty)
+            ? imageUrl
+            : (hasImage ? postImagePath : null);
+
+    if (effectivePostImage == null) {
+      return SizedBox(height: ScreenUtil().setHeight(1));
+    }
+
+    Widget errorFallback(
+        BuildContext context, Object error, StackTrace? stackTrace) {
+      return Container(
+        width: double.infinity,
+        height: ScreenUtil().setHeight(200),
+        color: Colors.grey[300],
+        child: const Icon(Icons.broken_image, color: Colors.grey),
+      );
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
+      child: effectivePostImage.startsWith('http')
+          ? Image.network(
+              effectivePostImage,
+              width: double.infinity,
+              height: ScreenUtil().setHeight(200),
+              fit: BoxFit.cover,
+              semanticLabel: 'Post image',
+              errorBuilder: errorFallback,
+            )
+          : Image.asset(
+              effectivePostImage,
+              width: double.infinity,
+              height: ScreenUtil().setHeight(200),
+              fit: BoxFit.cover,
+              cacheWidth: 800,
+              semanticLabel: 'Post image',
+              errorBuilder: errorFallback,
+            ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final ImageProvider? avatarImage = _getAvatarImage();
+
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
@@ -38,7 +102,10 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: ScreenUtil().setSp(18),
-                  backgroundImage: AssetImage(avatarPath),
+                  backgroundImage: avatarImage,
+                  child: avatarImage == null
+                      ? const Icon(Icons.person)
+                      : null,
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
@@ -85,30 +152,9 @@ class NewsFeedCard extends StatelessWidget {
             SizedBox(height: ScreenUtil().setHeight(5)),
 
             // Post image
-            hasImage
-                ? ClipRRect(
-                    borderRadius:
-                        BorderRadius.circular(ScreenUtil().setSp(8)),
-                      child: Image.asset(postImagePath,
-                      width: double.infinity,
-                      height: ScreenUtil().setHeight(200),
-                      fit: BoxFit.cover,
-                      cacheWidth: 800,
-                      semanticLabel: 'Post image',
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          width: double.infinity,
-                          height: ScreenUtil().setHeight(200),
-                          color: Colors.grey[300],
-                          child: const Icon(Icons.broken_image,
-                              color: Colors.grey),
-                        );
-                      },
-                    ),
-                  )
-                : SizedBox(height: ScreenUtil().setHeight(1)),
+            _buildPostImage(),
 
-            // Like / Comment / Share buttons (original)
+            // Like / Comment / Share buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

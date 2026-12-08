@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 // Plain data for one post (no widgets here, just values)
 class _Post {
@@ -17,7 +17,7 @@ class _Post {
     required this.numOfLikes,
     required this.date,
     this.hasImage = false,
-    this.avatarPath = 'assets/avatars/my_pfp.png', // same default as the card
+    this.avatarPath = 'assets/avatars/my_pfp.png', 
     this.postImagePath = '',
   });
 }
@@ -122,7 +122,7 @@ class NewsFeedScreen extends StatelessWidget {
         }
 
         final post = _posts[index - 1];
-        return NewsFeedCard(
+        return PostCard(
           userName: post.userName,
           postContent: post.postContent,
           numOfLikes: post.numOfLikes,

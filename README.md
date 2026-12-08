@@ -16,3 +16,7 @@ no(false) to show a tiny empty space, so the post has no unnecessary gap.
 Laboratory 2: Laboratory Discussion: Discuss how you manage to do the posts and the notification efficiently. Also, how you’ve accomplished the enhancement states the challenges and how you address them.
 
 On my first try I did everything manually, copy and pasting the code for post and when I came to notification I realized 20 is too much work for manual coding, then I went and put both post and notification on list and ListView, primarily I got a “Bottom overflowed by 946 pixels, but when I transferred it to list it is now scrollable. 
+
+Laboratory 3: Discuss how you integrate the widgets to another screen. What are the challenges that you’ve encountered and how you addressed it.
+
+I imported the reusable widgets like postcard and custominformation to other screen and called it out whenever I am coding a new post or layout. My main challenge was trying to make the logos on the about page to show up instead of the default icon. I had to add parameters with is-else fallback check so I could call from my images/avatars folder I also has to integrate it to pubsec.yaml

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import 'profile_screen.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
 import '../widgets/custom_text.dart';
@@ -18,7 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<String> _titles = ['Scrapbook', 
   'Notifications',
   'Friends',
-  'Profile'];
+  'Katelyn Urbano'];
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
           NewsFeedScreen(),
           NotificationScreen(),
           Center(child: Text('Friends')),
-          Center(child: Text('My Profile')),
+          ProfileScreen(),
           ],
         onPageChanged: (page) {
           setState(() {

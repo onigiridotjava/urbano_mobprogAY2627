@@ -1,14 +1,14 @@
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as notif;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+ 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
-
+ 
   @override
   State<NotificationScreen> createState() => _NotificationScreenState();
 }
-
+ 
 class _NotificationScreenState extends State<NotificationScreen> {
   final List<Map<String, String>> _data = [
     {
@@ -40,7 +40,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       },
     ),
   ];
-
+ 
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -53,7 +53,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             return const Divider();
           }
           final item = _data[index];
-          return notif.Notification(
+          return notif.CustomInformation(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
