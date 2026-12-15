@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../widgets/custom_text.dart';
+import 'custom_text.dart';
 
 class CustomInformation extends StatelessWidget {
   const CustomInformation({
@@ -20,40 +20,21 @@ class CustomInformation extends StatelessWidget {
   final Widget? icon;
 
   Widget _buildLeading() {
-    if (imageUrl != null && imageUrl!.isNotEmpty) {
-      if (imageUrl!.startsWith('http')) {
-        return Image.network(
-          imageUrl!,
-          width: ScreenUtil().setSp(50),
-          height: ScreenUtil().setSp(50),
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => Icon(
-            Icons.person,
-            size: ScreenUtil().setSp(50),
-          ),
-        );
-      } else {
-        return Image.asset(
-          imageUrl!,
-          width: ScreenUtil().setSp(50),
-          height: ScreenUtil().setSp(50),
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => Icon(
-            Icons.person,
-            size: ScreenUtil().setSp(50),
-          ),
-        );
-      }
-    } else if (icon != null) {
-      return icon!;
-    } else {
-      return Icon(
-        Icons.person,
-        size: ScreenUtil().setSp(50),
-      );
-    }
-  }
+    final double size = ScreenUtil().setSp(50);
 
+    return CircleAvatar(
+      radius: size / 2,
+      backgroundColor: Colors.grey[200],
+      backgroundImage: imageUrl != null && imageUrl!.isNotEmpty
+          ? (imageUrl!.startsWith('http')
+              ? NetworkImage(imageUrl!)
+              : AssetImage(imageUrl!)) as ImageProvider
+          : null,
+      child: imageUrl == null || imageUrl!.isEmpty
+          ? icon ?? Icon(Icons.person, size: size, color: Colors.grey[700])
+          : null,
+    );
+  }
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -61,9 +42,7 @@ class CustomInformation extends StatelessWidget {
       child: Row(
         children: [
           _buildLeading(),
-          SizedBox(
-            width: ScreenUtil().setWidth(10),
-          ),
+          SizedBox(width: ScreenUtil().setWidth(10)),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

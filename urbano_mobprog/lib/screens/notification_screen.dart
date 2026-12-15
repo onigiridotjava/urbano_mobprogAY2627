@@ -1,4 +1,4 @@
-import '../widgets/custom_info.dart' as notif;
+﻿import '../widgets/custom_info.dart' as notif;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
  
@@ -18,6 +18,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     },
     {
       'name': 'Friend Request',
+      'imageUrl': 'assets/avatars/2.png',
       'post': 'Post',
       'description': 'Robert Pattinson Added you',
     },
@@ -57,6 +58,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
+            imageUrl: item['imageUrl'],
           );
         },
       ),
