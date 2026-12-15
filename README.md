@@ -20,3 +20,11 @@ On my first try I did everything manually, copy and pasting the code for post an
 Laboratory 3: Discuss how you integrate the widgets to another screen. What are the challenges that you’ve encountered and how you addressed it.
 
 I imported the reusable widgets like postcard and custominformation to other screen and called it out whenever I am coding a new post or layout. My main challenge was trying to make the logos on the about page to show up instead of the default icon. I had to add parameters with is-else fallback check so I could call from my images/avatars folder I also has to integrate it to pubsec.yaml
+
+Laboratory 4: Discuss the difference of implementation between the namedRoutes, and Navigation using Material App. In addition, discuss the named and default constructor and how to pass values using it.
+
+In my activity, I experienced passing values from one screen to another, particularly from the PostCard to the DetailScreen. For example, the post image and number of likes were passed to the DetailScreen through its constructor.
+
+I also encountered some errors while implementing the enhancements. One example was the image error because the DetailScreen was treating a local asset image as a network image. I had to modify the code so it could identify whether the image was from a URL or a local asset.
+
+Lastly, I worked on making the like button increment the number of likes when clicked. This helped me understand how values and data are used within widgets and how Flutter updates the screen when something changes.
